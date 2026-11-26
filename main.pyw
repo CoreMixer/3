@@ -20,7 +20,7 @@ class Player:
         menubar = tk.Menu(root)
         file_menu = tk.Menu(menubar, tearoff=0)
         file_menu.add_command(label="Добавить...", command=self.add_file,
-                              accelerator="Ctrl+A")
+                              accelerator="Ctrl+A") #Не используется
         file_menu.add_command(label="Выбрать папку...", command=self.choose_dir,
                               accelerator="Ctrl+O")
         file_menu.add_command(label="Обновить", command=self.listbox_update)
@@ -43,7 +43,7 @@ class Player:
         # Двойной клик — начать воспроизведение
         self.listbox.bind("<Double-Button-1>", lambda e: self.start_to_play())
                 
-        # Центральная область (занимает всё оставшееся)
+        # Центральная область. Для элементов управления проигрывателем
         self.center = tk.Frame(root, bg="grey")
         self.center.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         tk.Label(self.center, text="Контент").pack()
@@ -69,7 +69,7 @@ class Player:
         return
     
     #Здесь поставить начало проигрывания
-    #Пока что просто открывает название файла
+    #Реализация через pygame
     def start_to_play(self): 
         sel = self.listbox.curselection()
         if not sel:
